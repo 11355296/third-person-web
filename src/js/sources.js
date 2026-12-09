@@ -298,7 +298,7 @@ export default [
   {
     name: 'sky_sunriseTexture',
     type: 'texture',
-    path: 'textures/background/sunrise.png',
+    path: 'textures/background/sunrise.webp',
   },
   {
     name: 'sky_morningTexture',
@@ -318,16 +318,16 @@ export default [
   {
     name: 'sky_sunsetTexture',
     type: 'texture',
-    path: 'textures/background/sunset.png',
+    path: 'textures/background/sunset.webp',
   },
   {
     name: 'sky_duskTexture',
     type: 'texture',
-    path: 'textures/background/dusk.png',
+    path: 'textures/background/dusk.webp',
   },
   {
     name: 'sky_midnightTexture',
     type: 'texture',
-    path: 'textures/background/midnight.png',
+    path: 'textures/background/midnight.webp',
   },
 ]
