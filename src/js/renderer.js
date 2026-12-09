@@ -425,6 +425,9 @@ export default class Renderer {
   _renderPlayerPreview() {
     if (!this.playerPreview?.enabled)
       return
+    // 手机屏幕太小：不渲染左下角预览窗（避免和触屏摇杆重叠/困惑）
+    if (window.innerWidth < 1400)
+      return
 
     const preview = this.playerPreview
     preview.update()
