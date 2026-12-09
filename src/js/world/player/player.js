@@ -138,7 +138,18 @@ export default class Player {
 
     // 资源名称约定：skinId + 'Model' (如 steveModel, alexModel)
     const resourceName = `${skinId}Model`
-    return this.resources.items[resourceName] || this.resources.items.playerModel
+    const resource = this.resources.items[resourceName] || this.resources.items.playerModel
+
+    // 外部模型动画名映射（girl 模型：idle.001/walk.001/run.001 -> 项目标准名）
+    if (skinId === 'girl' && resource?.animations) {
+      resource.animations.forEach((clip) => {
+        let name = clip.name.replace(/\.\d+$/, '') // idle.001 -> idle
+        if (name === 'walk') name = 'forward'
+        else if (name === 'run') name = 'running_forward'
+        clip.name = name
+      })
+    }
+    return resource
   }
 
   /**
