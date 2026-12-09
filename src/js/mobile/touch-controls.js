@@ -17,6 +17,29 @@ export default class TouchControls {
 
     this.buildUI()
     this.bind()
+    this.watchOrientation()
+  }
+
+  watchOrientation() {
+    const hint = document.createElement('div')
+    hint.className = 'mobile-portrait-hint'
+    hint.innerHTML = '<div class="hint-icon">📱</div><div>请把手机横过来<br>横屏游玩体验更好</div>'
+    document.body.appendChild(hint)
+
+    const update = () => {
+      const portrait = window.matchMedia('(orientation: portrait)').matches
+      hint.classList.toggle('show', portrait)
+      // 竖屏时暂停游戏输入，避免误触
+      if (portrait && this.experience.input) {
+        this.experience.input.keys.forward = false
+        this.experience.input.keys.backward = false
+        this.experience.input.keys.left = false
+        this.experience.input.keys.right = false
+      }
+    }
+    window.addEventListener('orientationchange', update)
+    window.addEventListener('resize', update)
+    update()
   }
 
   buildUI() {
