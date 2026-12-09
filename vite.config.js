@@ -18,7 +18,9 @@ export default {
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
-        biomeDebug: path.resolve(__dirname, 'biome-debug.html'),
+      },
+      output: {
+        inlineDynamicImports: true,
       },
     },
   },
