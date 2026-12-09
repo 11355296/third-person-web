@@ -64,6 +64,12 @@ export default class Camera {
     emitter.on('input:toggle_camera_side', () => {
       this.toggleSide()
     })
+
+    // 第一/第三人称切换（手机按钮）
+    this._firstPerson = false
+    emitter.on('camera:toggle_person', () => {
+      this.togglePersonMode()
+    })
     emitter.on('terrain:data-ready', () => {
       this._terrainInfo = this._getTerrainInfo()
       if (this.currentMode !== this.cameraModes.THIRD_PERSON) {
@@ -76,6 +82,21 @@ export default class Camera {
     this.rig = rig
     if (this.debugActive && this.debugFolder && this.rig) {
       this.rig.setDebug(this.debugFolder)
+    }
+  }
+
+  togglePersonMode() {
+    const cfg = this.rig?.config?.follow
+    if (!cfg) return
+    this._firstPerson = !this._firstPerson
+    if (this._firstPerson) {
+      this._savedOffset = cfg.offset.clone()
+      cfg.offset.set(0.0, 0.15, 0.25)
+      if (this.rig?.target?.model) this.rig.target.model.visible = false
+    }
+    else {
+      if (this._savedOffset) cfg.offset.copy(this._savedOffset)
+      if (this.rig?.target?.model) this.rig.target.model.visible = true
     }
   }
 

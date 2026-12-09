@@ -50,7 +50,7 @@ export const CAMERA_RIG_CONFIG = {
     },
     // Camera Bobbing (手持/步伐震动) 配置
     bobbing: {
-      enabled: true,
+      enabled: false, // 手机适配：关掉走路屏幕抖动
       // 垂直震动 (Y轴)
       verticalFrequency: 4.0, // 频率 (Hz)
       verticalAmplitude: 0.025, // 幅度 (米)

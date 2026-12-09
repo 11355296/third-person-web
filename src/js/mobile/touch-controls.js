@@ -89,6 +89,7 @@ export default class TouchControls {
     const btns = document.createElement('div')
     btns.className = 'tc-btns'
     btns.innerHTML = `
+      <div class="tc-btn" data-act="person">👁</div>
       <div class="tc-btn" data-act="mine">⛏</div>
       <div class="tc-btn" data-act="attack">👊</div>
       <div class="tc-btn" data-act="jump">⬆</div>
@@ -171,6 +172,7 @@ export default class TouchControls {
       const down = (e) => {
         e.preventDefault()
         if (act === 'jump') input.updateKey(' ', true)
+        else if (act === 'person') emitter.emit('camera:toggle_person')
         else if (act === 'attack') input.updateKey('z', true)
         else if (act === 'mine') {
           input.mouse.left = true
