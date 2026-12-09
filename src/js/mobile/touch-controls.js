@@ -98,7 +98,6 @@ export default class TouchControls {
     // ===== 视角拖动 =====
     const lookStart = (e) => {
       if (e.target.closest('.tc-joy, .tc-btns')) return
-      e.preventDefault()
       const t = e.changedTouches[0]
       this.look.id = t.identifier
       this.look.lastX = t.clientX
@@ -107,22 +106,21 @@ export default class TouchControls {
     const lookMove = (e) => {
       const t = [...e.touches].find((t) => t.identifier === this.look.id)
       if (!t) return
-      e.preventDefault()
       const dx = t.clientX - this.look.lastX
       const dy = t.clientY - this.look.lastY
       this.look.lastX = t.clientX
       this.look.lastY = t.clientY
       if (Math.abs(dx) > 0.3 || Math.abs(dy) > 0.3) {
-        emitter.emit('input:mouse_move', { movementX: dx * 2.2, movementY: dy * 2.2 })
+        emitter.emit('input:mouse_move', { movementX: dx * 3.0, movementY: dy * 3.0 })
       }
     }
     const lookEnd = (e) => {
       if ([...e.changedTouches].some((t) => t.identifier === this.look.id)) this.look.id = null
     }
-    canvas.addEventListener('touchstart', lookStart, { passive: false })
-    canvas.addEventListener('touchmove', lookMove, { passive: false })
-    canvas.addEventListener('touchend', lookEnd)
-    canvas.addEventListener('touchcancel', lookEnd)
+    document.addEventListener('touchstart', lookStart, { passive: true })
+    document.addEventListener('touchmove', lookMove, { passive: true })
+    document.addEventListener('touchend', lookEnd)
+    document.addEventListener('touchcancel', lookEnd)
 
     // ===== 按钮 =====
     this.btnsEl.querySelectorAll('.tc-btn').forEach((btn) => {
