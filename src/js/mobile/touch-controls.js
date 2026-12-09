@@ -23,11 +23,16 @@ export default class TouchControls {
   watchOrientation() {
     const hint = document.createElement('div')
     hint.className = 'mobile-portrait-hint'
-    hint.innerHTML = '<div class="hint-icon">📱</div><div>请把手机横过来<br>横屏游玩体验更好</div>'
+    hint.innerHTML = '<div class="hint-icon">📱</div><div>请把手机横过来<br>横屏游玩体验更好</div><div class="hint-continue">继续竖屏游玩</div>'
+    hint.querySelector('.hint-continue').addEventListener('click', () => {
+      hint.dataset.dismissed = '1'
+      hint.classList.remove('show')
+    })
     document.body.appendChild(hint)
 
     const update = () => {
       const portrait = window.matchMedia('(orientation: portrait)').matches
+      if (hint.dataset.dismissed === '1') { hint.classList.remove('show'); return }
       hint.classList.toggle('show', portrait)
       // 竖屏时暂停游戏输入，避免误触
       if (portrait && this.experience.input) {
