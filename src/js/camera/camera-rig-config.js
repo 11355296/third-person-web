@@ -4,7 +4,7 @@ export const CAMERA_RIG_CONFIG = {
   // 第三人称相机配置
   follow: {
     // 相机相对于玩家的偏移（玩家在右下角）
-    offset: new THREE.Vector3(2, 2.0, -5.0), // x: 右侧, y: 上方, z: 后方（拉远版）
+    offset: new THREE.Vector3(2, 1.5, 3.5), // x: 右侧, y: 上方, z: 后方
     // 目标点相对于玩家的偏移（看向前方中央）
     targetOffset: new THREE.Vector3(0, 1.5, -5.5), // 看向玩家前方5.5米，高度1.5米
     // 平滑跟随速度 (位置惯性)
@@ -50,7 +50,7 @@ export const CAMERA_RIG_CONFIG = {
     },
     // Camera Bobbing (手持/步伐震动) 配置
     bobbing: {
-      enabled: false, // 手机适配：关掉走路屏幕抖动
+      enabled: false, // 关走路抖动
       // 垂直震动 (Y轴)
       verticalFrequency: 4.0, // 频率 (Hz)
       verticalAmplitude: 0.025, // 幅度 (米)
