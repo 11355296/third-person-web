@@ -79,7 +79,7 @@ export default class CameraRig {
     // 洞内状态管理
     this.isInCave = false // 当前是否在洞内（头顶有方块）
     this._normalOffset = new THREE.Vector3(2, 1.5, 3.0) // 常规状态偏移
-    this._caveOffset = new THREE.Vector3(0.0, 1.5, 1.0) // 洞内状态偏移
+    this._caveOffset = new THREE.Vector3(0.0, 1.6, 2.2) // 洞内状态偏移（拉远避免贴脸）
     this._targetOffset = new THREE.Vector3() // 目标偏移（用于平滑过渡）
     this._targetOffset.copy(this._normalOffset) // 初始化为常规偏移
 
@@ -286,8 +286,8 @@ export default class CameraRig {
       }
     }
 
-    // 2个或以上方块遮挡即触发洞内模式（更灵敏）
-    return blockedCount >= 2
+    // 3格连续遮挡才触发洞内模式（树冠只有1-2格，不误判）
+    return blockedCount >= 3
   }
 
   /**
