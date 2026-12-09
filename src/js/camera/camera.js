@@ -399,8 +399,11 @@ export default class Camera {
       // 2. 地形自适应 (在基础位置上做纵向调整)
       const terrainAdjustedPos = this._applyTerrainAdaptation(basePos)
 
-      // 3. 叠加 Bobbing 偏移 (最后叠加)
-      this.instance.position.copy(terrainAdjustedPos).add(output.bobbingOffset)
+      // 3. 相机防穿模：沿 target→camera 方向检测方块，被挡就拉近
+      const safePos = this._avoidCameraBlocks(terrainAdjustedPos, output.targetPos)
+
+      // 叠加 Bobbing 偏移 (最后叠加)
+      this.instance.position.copy(safePos).add(output.bobbingOffset)
 
       // ===== 朝向处理 =====
       // 更新相机朝向 (LookAt 已经由 Rig 平滑处理)
@@ -431,6 +434,33 @@ export default class Camera {
    * 优化：50ms间隔采样 + 位置变化阈值，减少查询次数
    * @param {THREE.Vector3} desiredCameraPos - 錨點計算出的理想相機位置
    */
+  _avoidCameraBlocks(camPos, targetPos) {
+    const tm = this.experience?.terrainDataManager
+    if (!tm?.getBlockWorld) return camPos
+    const dir = new THREE.Vector3().subVectors(camPos, targetPos)
+    const dist = dir.length()
+    if (dist < 0.5) return camPos
+    dir.normalize()
+    // 从 target 往 camera 采样 10 步，找到第一个实心方块
+    for (let i = 1; i <= 10; i++) {
+      const t = (i / 10) * dist
+      const x = Math.floor(targetPos.x + dir.x * t)
+      const y = Math.floor(targetPos.y + dir.y * t)
+      const z = Math.floor(targetPos.z + dir.z * t)
+      const b = tm.getBlockWorld(x, y, z)
+      if (b && b.id !== 0) {
+        // 命中方块：相机退到该点前 0.6m
+        const safeDist = Math.max(0.6, t - 0.6)
+        return new THREE.Vector3(
+          targetPos.x + dir.x * safeDist,
+          targetPos.y + dir.y * safeDist,
+          targetPos.z + dir.z * safeDist,
+        )
+      }
+    }
+    return camPos
+  }
+
   _applyTerrainAdaptation(desiredCameraPos) {
     if (!this.terrainAdapt.enabled || (this.rig && this.rig.isInCave)) {
       this._adaptiveY = desiredCameraPos.y
