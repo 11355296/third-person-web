@@ -1,0 +1,22 @@
+name: build-single
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --ignore-scripts
+      - run: pnpm build
+      - name: inline
+        run: python3 inline.py dist out.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: single-html
+          path: out.html

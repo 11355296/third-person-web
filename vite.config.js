@@ -1,6 +1,9 @@
 import path from 'node:path'
 
+import { partytownVite } from '@builder.io/partytown/utils'
+import legacy from '@vitejs/plugin-legacy'
 import vue from '@vitejs/plugin-vue'
+import glsl from 'vite-plugin-glsl'
 
 import _config from './_config'
 
@@ -13,12 +16,10 @@ export default {
     port: PORT,
   },
   build: {
-    minify: false,
-    sourcemap: false,
-    reportCompressedSize: false,
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
+        biomeDebug: path.resolve(__dirname, 'biome-debug.html'),
       },
     },
   },
@@ -33,6 +34,11 @@ export default {
     },
   },
   plugins: [
+    legacy(),
+    glsl(),
     vue(),
+    partytownVite({
+      dest: path.join(__dirname, 'dist', '~partytown'),
+    }),
   ],
 }
