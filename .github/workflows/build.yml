@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-      - run: pnpm install --ignore-scripts
+      - run: pnpm install --no-frozen-lockfile --ignore-scripts
       - run: pnpm build
       - name: inline
         run: python3 inline.py dist out.html
