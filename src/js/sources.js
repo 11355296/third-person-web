@@ -25,7 +25,7 @@ export default [
   {
     name: 'backgroundTexture',
     type: 'texture',
-    path: 'textures/background/morning.png',
+    path: 'textures/background/morning.webp',
   },
   // ===== 玩家皮肤模型 =====
   {
@@ -303,17 +303,17 @@ export default [
   {
     name: 'sky_morningTexture',
     type: 'texture',
-    path: 'textures/background/morning.png',
+    path: 'textures/background/morning.webp',
   },
   {
     name: 'sky_noonTexture',
     type: 'texture',
-    path: 'textures/background/noon.png',
+    path: 'textures/background/noon.webp',
   },
   {
     name: 'sky_afternoonTexture',
     type: 'texture',
-    path: 'textures/background/afternoon.png',
+    path: 'textures/background/afternoon.webp',
   },
   {
     name: 'sky_sunsetTexture',
