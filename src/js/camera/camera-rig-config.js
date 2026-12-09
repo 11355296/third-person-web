@@ -6,7 +6,7 @@ export const CAMERA_RIG_CONFIG = {
     // 相机相对于玩家的偏移（玩家在右下角）
     offset: new THREE.Vector3(2.5, 2.5, -8.0), // 更远的第三人称（角色全身+环境可见）
     // 目标点相对于玩家的偏移（看向前方中央）
-    targetOffset: new THREE.Vector3(0, 1.5, -5.5), // 看向玩家前方5.5米，高度1.5米
+    targetOffset: new THREE.Vector3(0, 1.2, -2.5), // 看向玩家前方2.5米，高度1.2米（全身居中）
     // 平滑跟随速度 (位置惯性)
     smoothSpeed: 0.1,
     // 视角平滑速度 (LookAt Smoothing)
