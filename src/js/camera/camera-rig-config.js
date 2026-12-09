@@ -4,7 +4,7 @@ export const CAMERA_RIG_CONFIG = {
   // 第三人称相机配置
   follow: {
     // 相机相对于玩家的偏移（玩家在右下角）
-    offset: new THREE.Vector3(2, 1.5, 3.5), // x: 右侧, y: 上方, z: 后方
+    offset: new THREE.Vector3(2, 1.5, -3.5), // x: 右侧, y: 上方, z: 后方(角色背朝-z时相机在-z)
     // 目标点相对于玩家的偏移（看向前方中央）
     targetOffset: new THREE.Vector3(0, 1.5, -5.5), // 看向玩家前方5.5米，高度1.5米
     // 平滑跟随速度 (位置惯性)
