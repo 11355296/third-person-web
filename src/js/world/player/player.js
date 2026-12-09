@@ -99,6 +99,9 @@ export default class Player {
     // 监听皮肤变更事件
     emitter.on('skin:changed', this._handleSkinChange.bind(this))
 
+    // Fleck 像素化渲染（girl 皮肤）
+    this._initFleck()
+
     // Shadow quality event listener
     this._handleShadowQuality = this._handleShadowQuality.bind(this)
     emitter.on('shadow:quality-changed', this._handleShadowQuality)
@@ -124,6 +127,36 @@ export default class Player {
         child.castShadow = shouldCastShadow
       }
     })
+  }
+
+  /**
+   * 初始化 Fleck 像素化渲染（星物语风格角色）
+   */
+  async _initFleck() {
+    const skinStore = useSkinStore()
+    if (skinStore.currentSkinId !== 'girl')
+      return
+    // 找 girl 模型的骨骼
+    let skeleton = null
+    this.model.traverse((c) => {
+      if (c.isSkinnedMesh)
+        skeleton = c.skeleton
+    })
+    if (!skeleton)
+      return
+    try {
+      const { default: FleckPlayer } = await import('./fleck/fleck-player.js')
+      this.fleck = await new FleckPlayer({
+        url: 'models/character/girl-fleck.bin',
+        skeleton,
+        size: 0.032,
+      }).load()
+      this.movement.group.add(this.fleck.mesh)
+      this.model.visible = false // 隐藏原模型，只显示 fleck 点云
+    }
+    catch (e) {
+      console.warn('fleck init failed', e)
+    }
   }
 
   /**
@@ -514,6 +547,10 @@ export default class Player {
       this.movement.worldVelocity.x = 0
       this.movement.worldVelocity.z = 0
     }
+
+    // Fleck 骨骼纹理更新
+    if (this.fleck)
+      this.fleck.update(this.experience.camera.instance)
 
     // Update Movement
     this.movement.update(effectiveInput, isCombat)
