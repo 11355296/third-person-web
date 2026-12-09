@@ -101,7 +101,7 @@ export default class FleckPlayer {
           sk += (boneMat(int(aBone.y)) * p).xyz * aWeight.y;
           sk += (boneMat(int(aBone.z)) * p).xyz * aWeight.z;
           sk += (boneMat(int(aBone.w)) * p).xyz * aWeight.w;
-          float s = uFleckSize * (aScale > 0.0 ? aScale : 1.0) * 1.65;
+          float s = uFleckSize * (aScale > 0.0 ? aScale : 1.0) * 0.8;
           vec3 wp = sk + (uRight * aCorner.x + uUp * aCorner.y) * s;
           vColor = aColor;
           gl_Position = projectionMatrix * modelViewMatrix * vec4(wp, 1.0);

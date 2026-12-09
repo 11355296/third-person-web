@@ -149,7 +149,7 @@ export default class Player {
       this.fleck = await new FleckPlayer({
         url: 'models/character/girl-fleck.bin',
         skeleton,
-        size: 0.032,
+        size: 0.02,
       }).load()
       this.movement.group.add(this.fleck.mesh)
       this.model.visible = false // 隐藏原模型，只显示 fleck 点云
