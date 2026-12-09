@@ -49,6 +49,11 @@ export default [
     path: 'models/character/player.glb',
   },
   {
+    name: 'girlModel',
+    type: 'gltfModel',
+    path: 'models/character/girl.glb',
+  },
+  {
     name: 'grass_block_top_texture',
     type: 'texture',
     path: 'textures/blocks/grass_block_top.png',

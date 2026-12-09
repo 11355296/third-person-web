@@ -29,10 +29,17 @@ export const SKIN_LIST = [
     thumbnail: 'textures/skins/player-thumb.png',
     // 来源: https://www.minecraftskins.com/profile/5521971/holland0519
   },
+  {
+    id: 'girl',
+    name: '星物语',
+    nameKey: 'skin.girl',
+    modelPath: 'models/character/girl.glb',
+    thumbnail: 'textures/skins/player-thumb.png',
+  },
 ]
 
 // 默认皮肤 ID
-export const DEFAULT_SKIN_ID = 'steve'
+export const DEFAULT_SKIN_ID = 'girl'
 
 // 动画控制按钮配置（皮肤选择界面左侧按钮组）
 export const ANIMATION_BUTTONS = [

@@ -65,13 +65,13 @@ export default class TouchControls {
   buildUI() {
     const style = document.createElement('style')
     style.textContent = `
-      .tc-joy{position:fixed;left:22px;bottom:110px;width:116px;height:116px;border-radius:50%;
+      .tc-joy{position:fixed;left:24px;bottom:120px;width:150px;height:150px;border-radius:50%;
         background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);
         touch-action:none;z-index:5000;user-select:none;pointer-events:auto}
-      .tc-knob{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;
+      .tc-knob{position:absolute;left:43px;top:43px;width:62px;height:62px;border-radius:50%;
         background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.5);pointer-events:none}
       .tc-btns{position:fixed;right:18px;bottom:100px;display:flex;flex-direction:column;gap:12px;z-index:5000}
-      .tc-btn{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.14);
+      .tc-btn{width:78px;height:78px;font-size:26px;border-radius:50%;background:rgba(255,255,255,.14);
         border:2px solid rgba(255,255,255,.3);color:#fff;font-size:22px;display:flex;
         align-items:center;justify-content:center;touch-action:none;user-select:none;
         -webkit-tap-highlight-color:transparent;pointer-events:auto}
@@ -146,6 +146,9 @@ export default class TouchControls {
       this.look.id = t.identifier
       this.look.lastX = t.clientX
       this.look.lastY = t.clientY
+      this.look.startX = t.clientX
+      this.look.startY = t.clientY
+      this.look.startTime = Date.now()
     }
     const lookMove = (e) => {
       const t = [...e.touches].find((t) => t.identifier === this.look.id)
@@ -159,7 +162,18 @@ export default class TouchControls {
       }
     }
     const lookEnd = (e) => {
-      if ([...e.changedTouches].some((t) => t.identifier === this.look.id)) this.look.id = null
+      const t = [...e.changedTouches].find((t) => t.identifier === this.look.id)
+      if (!t) return
+      this.look.id = null
+      // 短按+小位移 = 点击破坏方块（MC 式）
+      const dx = t.clientX - (this.look.startX ?? t.clientX)
+      const dy = t.clientY - (this.look.startY ?? t.clientY)
+      const moved = Math.hypot(dx, dy)
+      const elapsed = Date.now() - (this.look.startTime ?? Date.now())
+      if (moved < 14 && elapsed < 500) {
+        emitter.emit('input:mouse_down', { button: 0 })
+        emitter.emit('input:mouse_up', { button: 0 })
+      }
     }
     document.addEventListener('touchstart', lookStart, { passive: true })
     document.addEventListener('touchmove', lookMove, { passive: true })
