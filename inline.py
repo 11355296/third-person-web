@@ -64,7 +64,7 @@ html = replace_asset_refs(html)
 
 # 清理替换残留的前缀："/data:" -> "data:"，"/.data:" -> "data:"
 import re as _re
-html = _re.sub(r'(["\'(])/\.?data:', r'\1data:', html)
+html = _re.sub(r'(["\'(\s])\.?/?\.?data:', r'\1data:', html)
 
 open(out, 'w', encoding='utf-8').write(html)
 print('wrote', out, len(html), 'bytes')
