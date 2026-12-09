@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import vue from '@vitejs/plugin-vue'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 import glsl from 'vite-plugin-glsl'
 
 import _config from './_config'
@@ -34,5 +35,6 @@ export default {
   plugins: [
     glsl(),
     vue(),
+    viteSingleFile(),
   ],
 }
