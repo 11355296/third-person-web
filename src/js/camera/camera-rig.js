@@ -84,7 +84,7 @@ export default class CameraRig {
     this._targetOffset.copy(this._normalOffset) // 初始化为常规偏移
 
     // 目标点偏移 (Look-at Target)
-    this._normalTargetOffset = new THREE.Vector3(0, 1.5, -5.5) // 常规目标偏移
+    this._normalTargetOffset = new THREE.Vector3(0, 1.2, -2.5) // 常规目标偏移（看角色前方，全身居中）
     this._caveTargetOffset = new THREE.Vector3(0, 1.5, -1.5) // 洞内目标偏移
 
     // 预分配世界坐标向量 (避免 update 中 new 对象)
