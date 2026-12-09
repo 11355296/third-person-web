@@ -53,7 +53,7 @@ def replace_asset_refs(text):
                 uri = to_data_uri(rel)
                 if uri is None:
                     continue
-                for ref in (rel, '/' + rel):
+                for ref in ('/' + rel, rel):  # 先长（带斜杠）后短，避免 "/data:" 前缀残留
                     if ref in text:
                         text = text.replace(ref, uri)
             except Exception:
