@@ -45,6 +45,19 @@ export default class TouchControls {
     window.addEventListener('orientationchange', update)
     window.addEventListener('resize', update)
     update()
+
+    // 视口适配：桌面模式/超大视口时强制缩放 UI（防止 HUD/菜单巨大）
+    const applyUiScale = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      // 手机横屏：宽通常 700-1000 CSS px；桌面模式可能 2000+；用高度判断更稳
+      let scale = 1
+      if (vh > 800) scale = 0.72       // 视口高度过大 → 桌面模式渲染
+      if (vw > 1600) scale = Math.min(scale, 0.55)
+      document.documentElement.style.setProperty('--ui-scale', String(scale))
+    }
+    window.addEventListener('resize', applyUiScale)
+    applyUiScale()
   }
 
   buildUI() {

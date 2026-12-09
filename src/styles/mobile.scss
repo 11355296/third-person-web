@@ -28,9 +28,9 @@
 }
 
 /* 横屏手机：HUD 整体缩小，避免占满屏幕 */
-@media (orientation: landscape) and (max-height: 700px) {
+@media (orientation: landscape) {
   .hud-root {
-    transform: scale(0.72);
+    transform: scale(var(--ui-scale, 1));
     transform-origin: 50% 100%;
   }
   /* 顶部信息栏单独缩小 */
@@ -43,7 +43,7 @@
 /* 窄屏（手机竖屏跑起来的极端情况）：进一步缩小 */
 @media (max-width: 700px) {
   .hud-root {
-    transform: scale(0.62);
+    transform: scale(var(--ui-scale, 0.62));
     transform-origin: 50% 100%;
   }
 }
@@ -56,12 +56,12 @@
 }
 
 /* ===== 菜单整体缩放（手机小屏） ===== */
-@media (max-width: 900px) {
+@media (max-width: 1200px), (max-height: 800px) {
   .main-menu, .main-menu * {
     -webkit-tap-highlight-color: transparent;
   }
   .main-menu {
-    transform: scale(0.62);
+    transform: scale(var(--ui-scale, 0.62));
     transform-origin: 50% 50%;
     width: 100% !important;
     height: 100% !important;
