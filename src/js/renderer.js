@@ -121,9 +121,15 @@ export default class Renderer {
     this.instance.toneMappingExposure = 1
     this.instance.shadowMap.enabled = true
     this.instance.shadowMap.type = THREE.PCFShadowMap
+
+    // 手机：降低阴影质量 + 关阴影
+    const isSmallScreen = window.innerWidth < 1400
+    if (isSmallScreen) {
+      this.instance.shadowMap.enabled = false
+    }
     this.instance.setClearColor('#000000', 0)
     this.instance.setSize(this.sizes.width, this.sizes.height)
-    this.instance.setPixelRatio(this.sizes.pixelRatio)
+    this.instance.setPixelRatio(this._renderPixelRatio())
     this.instance.autoClear = false
   }
 
@@ -375,9 +381,17 @@ export default class Renderer {
   }
 
   // #endregion
+  _renderPixelRatio() {
+    const dpr = this.sizes.pixelRatio || 1
+    // 手机小屏：限制渲染像素比（大幅降低 GPU 负载）
+    if (window.innerWidth < 1400)
+      return Math.min(dpr, 1.25)
+    return dpr
+  }
+
   resize() {
     this.instance.setSize(this.sizes.width, this.sizes.height)
-    this.instance.setPixelRatio(this.sizes.pixelRatio)
+    this.instance.setPixelRatio(this._renderPixelRatio())
 
     // Cap composer pixelRatio to 1 to avoid excessive RT memory on hi-DPI displays
     const composerPixelRatio = Math.min(this.sizes.pixelRatio, 1)
