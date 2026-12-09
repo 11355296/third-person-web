@@ -11,6 +11,7 @@ import Debug from './utils/debug/debug.js'
 import emitter from './utils/event/event-bus.js'
 import IMouse from './utils/input/imouse.js'
 import InputManager from './utils/input/input.js'
+import TouchControls from './mobile/touch-controls.js'
 import PointerLockManager from './utils/input/pointer-lock.js'
 import World from './world/world.js'
 
@@ -42,6 +43,7 @@ export default class Experience {
     this.iMouse = new IMouse()
     this.input = new InputManager()
     this.pointerLock = new PointerLockManager() // 鼠标锁定管理器
+    this.touch = new TouchControls(this) // 手机触屏控制
     this.terrainDataManager = null // 地形数据管理器 - 将在 World 中初始化
     this.world = new World()
 

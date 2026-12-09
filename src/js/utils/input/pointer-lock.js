@@ -1,4 +1,5 @@
 import Experience from '../../experience.js'
+import { detectDeviceType } from '../../tools/dom.js'
 import emitter from '../event/event-bus.js'
 
 /**
@@ -16,6 +17,8 @@ import emitter from '../event/event-bus.js'
  */
 export default class PointerLockManager {
   constructor() {
+    // 手机触屏：不使用 Pointer Lock（无鼠标，触屏视角由 TouchControls 处理）
+    if (detectDeviceType() === 'Mobile') { this.disabled = true; return }
     this.experience = new Experience()
     this.canvas = this.experience.canvas
 
