@@ -119,3 +119,10 @@
     gap: 10px !important;
   }
 }
+
+/* 摇杆和按钮同样按视口缩放（手机小屏时缩小） */
+@media (max-width: 1200px), (max-height: 950px) {
+  .tc-joy, .tc-btns {
+    zoom: var(--ui-scale, 1);
+  }
+}

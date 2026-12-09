@@ -24,12 +24,13 @@ export default class TouchControls {
   }
 
   applyUiScale() {
-    const vw = window.innerWidth
+    // 按视口高度比例：电脑(1080)不缩，手机横屏(400-500)缩到 0.43 左右
     const vh = window.innerHeight
+    const vw = window.innerWidth
     let scale = 1
-    if (vh > 800) scale = 0.72
-    if (vw > 1600) scale = Math.min(scale, 0.55)
-    document.documentElement.style.setProperty('--ui-scale', String(scale))
+    if (vh < 950) scale = Math.max(0.4, vh / 950)
+    if (vw > 1800 && vh > 900) scale = 1 // 桌面模式宽屏不缩
+    document.documentElement.style.setProperty('--ui-scale', String(Number(scale.toFixed(2))))
   }
 
   watchOrientation() {
