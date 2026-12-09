@@ -48,7 +48,7 @@ def replace_asset_refs(text):
             rel = os.path.relpath(os.path.join(root, f), dist).replace(os.sep, '/')
             full = os.path.join(root, f)
             try:
-                if os.path.getsize(full) > 8 * 1024 * 1024:
+                if os.path.getsize(full) > 64 * 1024 * 1024:
                     continue
                 uri = to_data_uri(rel)
                 if uri is None:
